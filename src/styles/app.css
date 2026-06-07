@@ -1,0 +1,28 @@
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+.chat-shell {
+    min-height: 70vh;
+}
+
+.chat-messages {
+    height: 55vh;
+    overflow-y: auto;
+}
+
+@media (min-width: 992px) {
+    .chat-shell {
+        min-height: 78vh;
+    }
+
+    .chat-messages {
+        height: 64vh;
+    }
+}
