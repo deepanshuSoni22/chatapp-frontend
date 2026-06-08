@@ -91,11 +91,6 @@ export function useChatSocket(
                             frame.body
                         ) as MessageResponse;
 
-                    console.log(
-                        "[chat-socket] incoming message",
-                        payload
-                    );
-
                     callbackRef.current(payload);
                 }
             );

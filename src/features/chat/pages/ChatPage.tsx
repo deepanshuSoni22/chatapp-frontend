@@ -102,17 +102,6 @@ export function ChatPage() {
                     selectedUser
                 );
 
-            console.log(
-                "[chat-page] message received",
-                {
-                    selectedUser,
-                    currentUsername:
-                        currentUser.username,
-                    isRelatedToOpenChat,
-                    message
-                }
-            );
-
             if (!isRelatedToOpenChat) {
                 console.log(
                     "[chat-page] message ignored for current open chat"
@@ -137,11 +126,6 @@ export function ChatPage() {
                         );
                         return previousMessages;
                     }
-
-                    console.log(
-                        "[chat-page] appending live message",
-                        message
-                    );
 
                     return sortMessages([
                         ...previousMessages,
@@ -200,15 +184,6 @@ export function ChatPage() {
         setSendError(null);
 
         try {
-
-            console.log(
-                "[chat-page] publishing message",
-                {
-                    receiverId:
-                        selectedUser.id,
-                    content
-                }
-            );
 
             socket.sendMessage({
                 receiverId:
