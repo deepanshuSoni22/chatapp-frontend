@@ -14,9 +14,9 @@ export const AUTH_API = `${API_BASE}/auth`;
 
 export const MESSAGE_API = `${API_BASE}/message`;
 
-const wsProtocol = PROD_ORIGIN.startsWith("https") ? "wss" : "ws";
+// SockJS expects an http(s) origin URL (it will pick the correct transport).
 export const WS_URL = isLocal
     ? "http://localhost:8080/ws"
-    : `${wsProtocol}://${PROD_ORIGIN.replace(/^https?:\/\//, "")}/ws`;
+    : `${PROD_ORIGIN}/ws`;
 
 export const TOKEN_STORAGE_KEY = "token";
