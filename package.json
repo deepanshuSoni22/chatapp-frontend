@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@lottiefiles/dotlottie-web": "^0.78.2",
     "@stomp/stompjs": "^7.1.1",
     "@tanstack/react-query": "^5.80.6",
     "bootstrap": "^5.3.8",

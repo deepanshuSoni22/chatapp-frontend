@@ -5,6 +5,7 @@ import {
 import { PropsWithChildren } from "react";
 import { useAuth } from "../../features/auth/context/AuthContext";
 import { LoadingScreen } from "./LoadingScreen";
+import { useMinimumVisible } from "../hooks/useMinimumVisible";
 
 export function ProtectedRoute({
     children
@@ -16,9 +17,18 @@ export function ProtectedRoute({
     } = useAuth();
     const location =
         useLocation();
+    const shouldShowLoading =
+        useMinimumVisible(
+            isBootstrapping,
+            700
+        );
 
-    if (isBootstrapping) {
-        return <LoadingScreen />;
+    if (shouldShowLoading) {
+        return (
+            <LoadingScreen
+                label="Opening your chat..."
+            />
+        );
     }
 
     if (!isAuthenticated) {

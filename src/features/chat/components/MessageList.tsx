@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import { MessageResponse } from "../../../shared/types/chat";
 import { User } from "../../../shared/types/auth";
 import { MessageBubble } from "./MessageBubble";
+import { LoadingScreen } from "../../../shared/components/LoadingScreen";
+import { useMinimumVisible } from "../../../shared/hooks/useMinimumVisible";
 
 type MessageListProps = {
     messages: MessageResponse[];
@@ -23,6 +25,11 @@ export function MessageList({
         useRef<HTMLDivElement | null>(
             null
         );
+    const shouldShowLoading =
+        useMinimumVisible(
+            isLoading,
+            600
+        );
 
     useEffect(() => {
         bottomRef.current?.scrollIntoView({
@@ -38,11 +45,12 @@ export function MessageList({
         );
     }
 
-    if (isLoading) {
+    if (shouldShowLoading) {
         return (
-            <div className="d-flex align-items-center justify-content-center h-100">
-                Loading messages...
-            </div>
+            <LoadingScreen
+                inline
+                label="Loading messages..."
+            />
         );
     }
 

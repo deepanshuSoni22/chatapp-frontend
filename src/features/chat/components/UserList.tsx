@@ -1,4 +1,6 @@
 import { User } from "../../../shared/types/auth";
+import { LoadingScreen } from "../../../shared/components/LoadingScreen";
+import { useMinimumVisible } from "../../../shared/hooks/useMinimumVisible";
 
 type UserListProps = {
     users: User[];
@@ -16,8 +18,19 @@ export function UserList({
     onSelect
 }: UserListProps) {
 
-    if (isLoading) {
-        return <p className="mb-0">Loading users...</p>;
+    const shouldShowLoading =
+        useMinimumVisible(
+            isLoading,
+            600
+        );
+
+    if (shouldShowLoading) {
+        return (
+            <LoadingScreen
+                inline
+                label="Loading users..."
+            />
+        );
     }
 
     if (errorMessage) {

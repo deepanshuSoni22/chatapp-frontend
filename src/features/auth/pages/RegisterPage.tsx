@@ -6,12 +6,17 @@ import {
 import { AuthLayout } from "../components/AuthLayout";
 import { useAuth } from "../context/AuthContext";
 import { ApiError } from "../../../shared/api/client";
+import { LoadingScreen } from "../../../shared/components/LoadingScreen";
+import { useMinimumVisible } from "../../../shared/hooks/useMinimumVisible";
 
 export function RegisterPage() {
 
     const navigate =
         useNavigate();
-    const { register } = useAuth();
+    const {
+        register,
+        isBootstrapping
+    } = useAuth();
     const [username, setUsername] =
         useState("");
     const [password, setPassword] =
@@ -22,11 +27,24 @@ export function RegisterPage() {
         useState<string | null>(null);
     const [isSubmitting, setIsSubmitting] =
         useState(false);
+    const shouldShowLoading =
+        useMinimumVisible(
+            isBootstrapping,
+            700
+        );
 
     useEffect(() => {
         setError(null);
         setSuccess(null);
     }, [username, password]);
+
+    if (shouldShowLoading) {
+        return (
+            <LoadingScreen
+                label="Preparing registration..."
+            />
+        );
+    }
 
     async function handleSubmit(
         event: FormEvent<HTMLFormElement>

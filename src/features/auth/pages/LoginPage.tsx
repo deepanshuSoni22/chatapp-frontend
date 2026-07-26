@@ -8,6 +8,8 @@ import {
 import { AuthLayout } from "../components/AuthLayout";
 import { useAuth } from "../context/AuthContext";
 import { ApiError } from "../../../shared/api/client";
+import { LoadingScreen } from "../../../shared/components/LoadingScreen";
+import { useMinimumVisible } from "../../../shared/hooks/useMinimumVisible";
 
 export function LoginPage() {
 
@@ -20,6 +22,11 @@ export function LoginPage() {
         isAuthenticated,
         isBootstrapping
     } = useAuth();
+    const shouldShowLoading =
+        useMinimumVisible(
+            isBootstrapping,
+            700
+        );
     const [username, setUsername] =
         useState("");
     const [password, setPassword] =
@@ -33,7 +40,15 @@ export function LoginPage() {
         setError(null);
     }, [username, password]);
 
-    if (!isBootstrapping && isAuthenticated) {
+    if (shouldShowLoading) {
+        return (
+            <LoadingScreen
+                label="Checking your session..."
+            />
+        );
+    }
+
+    if (isAuthenticated) {
 
         const nextPath =
             (
